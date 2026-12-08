@@ -1,0 +1,10 @@
+project: savantenvs/raddebugger
+target: radlink-obj
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/radlink-obj/testsuite
+cmds:
+  - cmd: /mayhem/build/mayhem/radlink-afl /rad_workers:1 /subsystem:console /entry:main /opt:ref /opt:icf /out:out.exe @@
+    filepath: input.obj
+    afl: true
+    timeout: 10

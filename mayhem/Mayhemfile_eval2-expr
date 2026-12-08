@@ -1,0 +1,9 @@
+project: savantenvs/raddebugger
+target: eval2-expr
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/eval2-expr/testsuite
+cmds:
+  - cmd: /mayhem/build/mayhem/eval2_fuzz
+    libfuzzer: true
+    timeout: 10

@@ -1,0 +1,9 @@
+project: savantenvs/raddebugger
+target: radbin-dump-elf
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/radbin-dump-elf/testsuite
+cmds:
+  - cmd: /mayhem/build/mayhem/radbin-afl --thread_count:1 --dump @@
+    afl: true
+    timeout: 10

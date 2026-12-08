@@ -1,0 +1,10 @@
+project: savantenvs/raddebugger
+target: radlink-lib
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/radlink-lib/testsuite
+cmds:
+  - cmd: /mayhem/build/mayhem/radlink-afl /rad_workers:1 /subsystem:console /entry:lib_entry /include:lib_entry /libpath:/mayhem/mayhem/fixtures /defaultlib:entry.lib /opt:ref /out:out.exe @@
+    filepath: input.lib
+    afl: true
+    timeout: 10

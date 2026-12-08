@@ -1,0 +1,9 @@
+project: savantenvs/raddebugger
+target: mdesk-parse
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mdesk-parse/testsuite
+cmds:
+  - cmd: /mayhem/build/mayhem/mdesk_fuzz
+    libfuzzer: true
+    timeout: 10

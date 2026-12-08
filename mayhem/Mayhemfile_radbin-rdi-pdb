@@ -1,0 +1,9 @@
+project: savantenvs/raddebugger
+target: radbin-rdi-pdb
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/radbin-rdi-pdb/testsuite
+cmds:
+  - cmd: /mayhem/build/mayhem/radbin-afl --thread_count:1 --deterministic --rdi --out:out.rdi @@
+    afl: true
+    timeout: 10
